@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Matvii K.">
+    <title>Dungeon Loot Splitter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <header class="header">
+            <h1>Dungeon Loot Splitter.</h1>
+        </header>
+
+        <section class="panel">
+            <h2>Party Setup</h2>
+            <label for="sizeInput">Number of Party Members:</label>
+            <input type="number" id="sizeInput" class="party" min="1" step="1" value="1">
+
+            <label for="taxThreshold">Guild Tax Threshold:</label>
+            <input type="number" id="taxThreshold" class="party" min="0" step="0.01" value="1000">
+
+            <label for="taxRate">Guild Tax Rate (%):</label>
+            <input type="number" id="taxRate" class="party" min="0" max="100" step="1" value="10">
+        </section>
+
+        <section class="panel">
+            <h2>Add Loot</h2>
+
+            <label for="lootName">Loot Name:</label>
+            <input type="text" id="lootName">
+            
+            <label for="lootValue">Loot Value:</label>
+            <input type="number" id="lootValue" min="0" step="0.01">
+
+            <label for="rarityInput">Rarity:</label>
+            <select id="rarityInput">
+                <option value="1" data-rarity="Common">Common (x1)</option>
+                <option value="1.25" data-rarity="Uncommon">Uncommon (x1.25)</option>
+                <option value="1.5" data-rarity="Rare">Rare (x1.5)</option>
+                <option value="2" data-rarity="Epic">Epic (x2)</option>
+                <option value="3" data-rarity="Legendary">Legendary (x3)</option>
+            </select>
+
+            <button id="lootBtn">Add Loot</button>
+            <p id="lootMessage"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Remove Loot</h2>
+
+            <select name="removeList" id="removeList">
+                <option value="">select item to remove</option>
+            </select>
+
+            <button id="removeBtn">Remove Loot</button>
+
+        </section>
+
+        <section class="panel">
+            <h2>Loot List</h2>
+            <ul id="lootList" class="loot-list">
+                <li>No loot added yet.</li>
+            </ul>
+            <p>Total Loot <span class="totalValue">$0.00</span></p>
+        </section>
+
+        <section class="panel">
+            <h2>Split Loot</h2>
+            <button id="splitBtn">Split Loot</button>
+            <div class="results">
+                <p>Total Loot <span class="totalValue">$0.00</span></p>
+                <p>Guild Tax <span id="guildTaxValue">$0.00</span></p>
+                <p>Loot After Tax <span id="afterTaxValue">$0.00</span></p>
+                <p>Loot Per Party Member <span id="perPersonValue">$0.00</span></p>
+            </div>
+        </section>
+
+        <section class="panel reflection">
+            <h2>Logic Explanation</h2>
+            <p>
+                My website uses the lootItems array to store each piece of loot as an object
+                with different attributes such as, base value, rarity, rarity multiplier and final value.
+                When new loot is added, name, base value and rarity are asked, and it gets pushed into the array.
+                When loot is removed splice removes the chosen item from the array.
+            </p>
+            <p>
+                I use the for loop in renderLoot function that goes through the lootItems array
+                and displays items in a list with their certain properties like value,
+                and also updates dropdown options in the removeList.
+                I also use forEach to update every total value display on the page.
+            </p>
+            <p>
+                Conditional logic happens when statements check for valid input,
+                decide whether guild tax should be added, and make sure the selected loot item can
+                be removed. The button click check uses a switch statement to decide whether to
+                add loot, split loot, or remove loot based on the clicked button's id.
+            </p>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
